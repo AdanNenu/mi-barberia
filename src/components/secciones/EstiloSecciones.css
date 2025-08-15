@@ -1,6 +1,8 @@
 .seccion {
   padding: 20px;
-  font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif; 
+  max-width: 94%;
+  overflow-x: hidden;
 }
 
 .header {
@@ -93,16 +95,20 @@
   .producto {
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: stretch; /* Cambia a stretch para que ocupe toda la altura */
     gap: 2rem;
     padding: 1.5rem;
-    background-color: #fff; /* opcional para mejor separación visual */
-    border-radius: 0.5rem;   /* opcional */
+    background-color: #fff;
+    border-radius: 0.5rem;
+    position: relative; /* Añade posicionamiento relativo */
   }
 
   .imagen {
     flex: 1;
     max-width: 25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .imagen img {
@@ -111,14 +117,30 @@
     border-radius: 0.5rem;
   }
 
+  .contenido-producto {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
   .caracteristicas {
     flex: 2;
     margin-top: 0;
     font-size: 1.1rem;
+    align-self: flex-start;
+	
+   overflow-y: auto; /* Activa scroll vertical si el contenido es muy largo */
+   max-height: 80%; /* Altura máxima antes de activar scroll */
+   padding-right: 10px; /* Espacio para el scrollbar */
   }
 
   .boton {
-    margin-top: 1rem;
+    margin-top: auto; /* Empuja el botón hasta abajo */
+    align-self: flex-end;
+    width: 100%;
+    bottom: 8%;
+    position: absolute;
   }
 }
 
@@ -148,6 +170,9 @@
     flex: 1 1 45%;
     font-size: 1rem;
     margin-top: 0;
+	overflow-y: auto; /* Activa scroll vertical si el contenido es muy largo */
+   max-height: 80%; /* Altura máxima antes de activar scroll */
+   padding-right: 10px; /* Espacio para el scrollbar */
   }
 
   .boton {
@@ -160,6 +185,13 @@
   height: 9rem; /* Tamaño base para desktop */
   margin: 0 auto;
   border-radius: 1rem;
+}
+
+.seccion {
+  padding: 20px;
+  font-family: Arial, sans-serif; 
+  max-width: 85%;
+  overflow-x: hidden;
 }
 
 }
@@ -199,7 +231,7 @@
   width: auto;
   height: 9rem; /* Tamaño base para desktop */
   margin: 0 auto;
-  border-radius: 1rem;
+  border-radius: 5rem;
 }
 
 }

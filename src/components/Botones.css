@@ -98,7 +98,7 @@
     width: 100%;
     z-index: 999;
 	
-	background-color: rgba(234, 215, 79, 0.3); /* dorado con transparencia */
+	background-color: rgba(0, 51, 102, 0.3); /* dorado con transparencia */
 	backdrop-filter: blur(8px);
 	-webkit-backdrop-filter: blur(8px);
 
@@ -129,7 +129,7 @@ button {
     gap: 10px; /* espacio entre botones */
     background-color: transparent;
 	justify-content: flex-end;
-	background-color: rgba(234, 215, 79, 0.3); /* dorado con transparencia */
+	background-color: rgba(0, 51, 102, 0.3); /* dorado con transparencia */
 	backdrop-filter: blur(8px);
 	-webkit-backdrop-filter: blur(8px);
 	
@@ -167,7 +167,7 @@ button {
     gap: 8vh;
     overflow-y: auto; /* Permite scroll */
 	justify-content: flex-end;
-	background-color: rgba(234, 215, 79, 0.3); /* dorado con transparencia */
+	background-color: rgba(0, 51, 102, 0.3); /* dorado con transparencia */
 	backdrop-filter: blur(8px);
 	-webkit-backdrop-filter: blur(8px);
 	padding: 2vh 2vh 2vh 2vh !important;
@@ -459,7 +459,7 @@ button {
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    background-color: rgba(255, 255, 255, 0.1);
+	background-color: rgba(0, 51, 102, 0.3); /* dorado con transparencia */
     backdrop-filter: blur(8px);
     padding: 0.8rem;
     border-radius: 12px;

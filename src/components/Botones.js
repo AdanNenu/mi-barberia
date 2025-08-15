@@ -4,12 +4,9 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import iconMaps from '../assets/ubicacion.png'; 
 import iconPhone from '../assets/telefono.png'; 
-import iconPhone2 from '../assets/telefono2.png'; 
-import iconWhats from '../assets/wa.png'; 
-import iconWhats2 from '../assets/wa2.png'; 
-import iconGmail from '../assets/gmail.png'; 
 import iconShare from '../assets/compartir.png'; 
 import iconReportModal from '../assets/informesModal.png'; 
+import iconMiWa from '../assets/miWa.png'; 
 
 
 
@@ -32,7 +29,7 @@ let urlModalActualV = "";//para saber si se trata del anuncio, y agregar boton.
 
 //Constante
 const colapsarBotonera  = true; //Si es false, funciona con normalidad. Si es True, colapsar con la nueva logica
-const nombreNegocio = "Andamios de León";//Se quema la variable del anuncio del cliente
+const nombreNegocio = "BarberShop-Exhibición";//Se quema la variable del anuncio del cliente
 const version = "v2.3.3.1";//Se quema la variable del anuncio del cliente
 
 //Información del Cliente
@@ -42,7 +39,7 @@ const telefonoWA2 = "+524773248067";
 const telefonoMovil2 = "+524777115108";
 const correoGmail = "andamio.leon@hotmail.com";
 const urlMaps = "https://maps.app.goo.gl/qBwYUf6gb4UjkxkE8";
-const urlCalendy = "";
+const urlCalendy = "https://calendly.com/adanmendezeng/reservar-espacio";
 const url1 = "";
 const url2 = ""; 
 const url3 = ""; 
@@ -64,9 +61,11 @@ let iconCalendy;
 let iconGallery1, iconGallery2, iconGallery3, iconGallery4, iconGallery5;
 let iconPDF1, iconPDF2, iconPDF3, iconPDF4, iconPDF5, iconPDF6, iconPDF7, iconPDF8, iconPDF9, iconPDF10;
 let iconurl1, iconurl2, iconurl3, iconurl4, iconurl5, iconurl6, iconurl7, iconurl8, iconurl9, iconurl10;
-let iconMiWa, iconMiMail, iconReport;
-let iconVisor, iconHome, iconAnuncio, iconComida, iconBebidas, iconPostres;
+let iconMiMail, iconReport;
+let iconPhone2, iconWhats2, iconWhats, iconGmail;
+let iconVisor, iconHome, iconComida, iconBebidas, iconPostres;
 let iconSeccionA, iconSeccionB, iconSeccionC;
+let iconRedes, iconAnuncio, iconGaleriaImagenes, iconDescargaPDF;
 
 try { iconRewind = require('../assets/preview.png'); } catch {}
 try { iconPlay = require('../assets/play.png'); } catch {}
@@ -74,9 +73,14 @@ try { iconPause = require('../assets/pause.png'); } catch {}
 try { iconForward = require('../assets/next.png'); } catch {}
 try { iconMute = require('../assets/silencio.png'); } catch {}
 try { iconVol = require('../assets/volumen.png'); } catch {}
+try { iconWhats2 = require('../assets/wa2.png'); } catch {}
+try { iconPhone2 = require('../assets/telefono2.png'); } catch {}
+
+
 
 
 try { iconWhats = require('../assets/wa.png'); } catch {}
+try { iconGmail = require('../assets/gmail.png'); } catch {}
 
 
 
@@ -110,27 +114,27 @@ try { iconurl8 = require('../assets/url8.png'); } catch {}
 try { iconurl9 = require('../assets/url9.png'); } catch {}
 try { iconurl10 = require('../assets/url10.png'); } catch {}
 //Mis iconos
-try { iconMiWa = require('../assets/miWa.png'); } catch {}
 try { iconMiMail = require('../assets/miMail.png'); } catch {}
 
-try { iconVisor = require('../assets/visor.png'); } catch {}
-try { iconHome = require('../assets/home.png'); } catch {}
-try { iconAnuncio = require('../assets/anuncio.png'); } catch {}
-
-try { iconComida = require('../assets/menu/comida.png'); } catch {}
-try { iconBebidas = require('../assets/menu/bebidas.png'); } catch {}
-try { iconPostres = require('../assets/menu/postres.png'); } catch {}
-
+//Secciones JS
+try { iconVisor = require('../assets/secciones/visor.png'); } catch {}
+try { iconHome = require('../assets/secciones/home.png'); } catch {}
+try { iconAnuncio = require('../assets/secciones/anuncio.png'); } catch {}
+try { iconRedes = require('../assets/secciones/redes.png'); } catch {}
+try { iconGaleriaImagenes = require('../assets/secciones/galeriaImagenes.png'); } catch {}
+try { iconDescargaPDF = require('../assets/secciones/galeriaImagenes.png'); } catch {}
 try { iconSeccionA = require('../assets/secciones/seccionA.png'); } catch {}
 try { iconSeccionB = require('../assets/secciones/seccionB.png'); } catch {}
 try { iconSeccionC = require('../assets/secciones/seccionC.png'); } catch {}
 
+//Secciones por video (animadas con canva)
+try { iconComida = require('../assets/menu/comida.png'); } catch {}
+try { iconBebidas = require('../assets/menu/bebidas.png'); } catch {}
+try { iconPostres = require('../assets/menu/postres.png'); } catch {}
+
 
 
 try { iconReport = require('../assets/informes.png'); } catch {}
-
-
-
 try { iconMenu = require('../assets/menu.png'); } catch {}
 
 const Botones = ({cambiarComponente, onPlayPause, onRewind, onForward, onToggleMute, isMuted, isPlaying }) => {
@@ -260,7 +264,7 @@ const Botones = ({cambiarComponente, onPlayPause, onRewind, onForward, onToggleM
 
   const compartir = async () => {
     const shareData = {
-      title: "Andamios de León",
+      title: "Es viernes y tu cabello lo sabe...",
       text: decodeURIComponent(mensajeCompartir),
       url: window.location.href,
     };
@@ -582,11 +586,10 @@ return (
     <div className="botones-container">
 	  {/* Reproductor */}
       <div className="reproductor">
-	  
+		{iconAnuncio && <button onClick={cambiarVista}><img src={iconAnuncio} alt="anuncio" /></button>}
 		{iconSeccionA && <button onClick={cambiarVista}><img src={iconSeccionA} alt="secciona" /></button>}
-		{iconSeccionB && <button onClick={cambiarVista}><img src={iconSeccionB} alt="seccionb" /></button>}
-		{iconSeccionC && <button onClick={cambiarVista}><img src={iconSeccionC} alt="seccionc" /></button>}
-
+        {iconCalendy && <button onClick={abrirCalendy}><img src={iconCalendy} alt="Calendly" /></button>}
+		
 			
         {iconMute && iconVol && (
           <button onClick={onToggleMute}>
@@ -723,12 +726,12 @@ return (
 
             {/* Mis datos de Empresa */}
             {/*{iconMiMail && <button onClick={abrirMiGmail}><img src={iconMiMail} alt="Gmail" /></button>}*/}
-            {/*{iconMiWa && <button onClick={abrirMiWhatsApp}><img src={iconMiWa} alt="WhatsApp" /></button>}*/}
+            {iconMiWa && <button onClick={abrirMiWhatsApp}><img src={iconMiWa} alt="WhatsApp" /></button>}
 			
 			{/* Visores */}
             {/*{iconVisor && <button onClick={cambiarVista}><img src={iconVisor} alt="visor" /></button>}*/}
             {iconHome && <button onClick={cambiarVista}><img src={iconHome} alt="home" /></button>}
-            {iconAnuncio && <button onClick={cambiarVista}><img src={iconAnuncio} alt="anuncio" /></button>}
+            {/*{iconAnuncio && <button onClick={cambiarVista}><img src={iconAnuncio} alt="anuncio" /></button>}*/}
 			
 			{/*{iconSeccionA && <button onClick={cambiarVista}><img src={iconSeccionA} alt="secciona" /></button>}*/}
             {/*{iconSeccionB && <button onClick={cambiarVista}><img src={iconSeccionB} alt="seccionb" /></button>}*/}
